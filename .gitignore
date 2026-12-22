@@ -1,0 +1,9 @@
+/编辑器/
+/扎啤医院编辑器/
+/源代码/bench/
+/源代码/vendor/
+/源代码/assets/
+/源代码/release/
+.env*
+*.zip
+__pycache__/

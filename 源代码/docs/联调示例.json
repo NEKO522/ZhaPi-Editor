@@ -1,0 +1,66 @@
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "project.propose",
+    "arguments": {
+      "revision": 0,
+      "commands": [
+        {
+          "op": "addClip",
+          "clip": {
+            "id": "cue-test",
+            "assetId": "cue-06",
+            "track": "sfx",
+            "atMs": 5000,
+            "inMs": 0,
+            "outMs": 3000,
+            "gain": 0.55,
+            "trigger": true
+          }
+        },
+        {
+          "op": "addEvent",
+          "event": {
+            "atMs": 5000,
+            "name": "蓝脸与音乐",
+            "actions": [
+              {
+                "op": "setCell",
+                "target": "p1.clinic.c02",
+                "patch": {
+                  "iconId": "face-06",
+                  "score": "−6"
+                }
+              },
+              {
+                "op": "focus",
+                "target": "p1.clinic.c02",
+                "exclusive": "page"
+              },
+              {
+                "op": "playClip",
+                "clipId": "cue-test"
+              }
+            ]
+          }
+        },
+        {
+          "op": "addEvent",
+          "event": {
+            "atMs": 8000,
+            "name": "收治",
+            "actions": [
+              {
+                "op": "transfer",
+                "target": "p1.clinic.c02",
+                "to": "p1.ward.c07"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>扎啤医院模板 · 使用说明</title>
+<style>
+:root{color-scheme:light;--ink:#152b32;--soft:#52696f;--green:#086b5c;--line:#d4e1df}*{box-sizing:border-box}
+body{font:16px/1.83 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;margin:0;color:var(--ink);background:#f5f8f7}
+a{color:var(--green);text-underline-offset:4px}a:hover{color:#ad4e28}header{background:#19252a;color:white;display:flex;align-items:center;padding:16px 5%;gap:12px;flex-wrap:wrap}
+header img{width:36px}header a{color:#91e1cc;font-size:14px}header strong{margin-right:auto;font-size:18px}
+main{display:grid;grid-template-columns:205px minmax(0,1fr);gap:4vw;padding:28px 5% 80px;max-width:1450px;margin:auto}
+nav{position:sticky;top:25px;align-self:start;font-size:14px}nav a{display:block;color:#425c62;padding:8px 12px;text-decoration:none;border-left:2px solid var(--line)}nav a:hover,nav a.here{border-color:var(--green);color:var(--green);background:#deefe9}nav small{display:block;padding:18px 0 12px;color:#628379;letter-spacing:1px}
+article{max-width:1024px;min-width:0}h1,h2,h3{line-height:1.4}h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.5px;margin:8px 0 16px}
+h2{font-size:25px;margin:0 0 17px;padding-top:5px}h2 span{color:#438f7e;font-size:15px;margin-right:15px;font-family:Consolas}h3{font-size:18px;margin:20px 0 8px}
+section{scroll-margin-top:22px;background:white;border:1px solid var(--line);border-radius:15px;margin-bottom:19px;padding:27px clamp(18px,3vw,42px)}
+section:first-child{background:linear-gradient(155deg,#e1f4ee,#fff 52%)}p{margin:8px 0 15px}ol,ul{padding-left:1.5em}li{padding:3px 0}
+figure{margin:19px 0 8px}figure img{display:block;width:100%;height:auto;border-radius:7px;background:#1c252c}figcaption,small,.label{font-size:13px;color:var(--soft)}figcaption{padding-top:6px}
+.label{color:var(--green);letter-spacing:1.2px;font-weight:bold}.call{padding:13px 19px;border-left:3px solid #268b76;background:#edf7f3;margin:16px 0;font-size:15px}.warm{border-color:#d99553;background:#fff6e9}
+kbd,code{font:14px/1.4 Consolas,"Microsoft YaHei",monospace;border-radius:5px;background:#e9f1f0;overflow-wrap:anywhere;padding:2px 5px}kbd{background:#f5f7f7;border:1px solid #d1dcda;box-shadow:0 1px 0 #b7ccc7;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:14px 0 20px;font-size:15px}td,th{padding:9px 11px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line)}th{background:#edf4f1}td:first-child{width:24%;font-weight:600}td:nth-child(2){overflow-wrap:anywhere}
+.videos{display:grid;grid-template-columns:1fr 1fr;gap:16px}.videos video{width:100%;aspect-ratio:3/4;display:block;border-radius:7px;background:#111a20}
+.showcase{display:grid;grid-template-columns:1fr 1fr;gap:10px}details{border-top:1px solid var(--line);margin-top:14px;padding-top:11px}summary{cursor:pointer;color:var(--green);font-weight:600}details[open]>summary{margin-bottom:10px}
+@media(max-width:850px){main{display:block;padding:12px}nav{position:static;display:flex;overflow-x:auto;margin-bottom:12px}nav a{white-space:nowrap}nav small{display:none}body{font-size:15px}td,th{padding:7px}.showcase{display:block}}
+@media print{nav,header,.videos{display:none}main{display:block;padding:0}section{border:none;padding:0}figure,table{break-inside:avoid}}
+</style></head>
+<body>
+<header><img alt="" src="程序文件/resources/app/logo.png"><strong>扎啤医院模板</strong><a href="../说明与验收/素材台账.html">核对素材</a><a href="../说明与验收/案例时间对照.html">原片与示例</a><a href="../说明与验收/验收报告.html">测试报告</a></header>
+<main>
+<nav><small>使用说明　·　1.0</small>
+<a href="#start">01　先做一段转床</a><a href="#template">02　选择或改造模板</a><a href="#object">03　格子与窗口</a><a href="#media">04　图标和原声</a>
+<a href="#time">05　时间轴与事件</a><a href="#pages">06　换页与统计</a><a href="#save">07　保存和找回</a><a href="#export">08　导出与播放</a>
+<a href="#agent">09　智能体接入</a><a href="#keys">10　快捷键与排错</a></nav>
+<article>
+<section id="start"><div class="label">01　快速开始　/　Windows x64</div><h1>把门诊 02 转入病房 07</h1>
+<p>双击编辑器文件夹中的 <b>扎啤医院模板.exe</b>。保留旁边的「程序文件」文件夹。编辑、预览、保存和导出均可离线使用，无需安装开发环境。</p>
+<ol>
+<li>首次打开是医院的可编辑副本，右侧门诊与病房各 6 格。要使用病房 07，点击左上「模板」，选<b>门诊 02 → 病房 07</b>。这个 14.5 秒示例会直接带出事件。</li>
+<li>按空格播放。第 5 秒，门诊 02 出现蓝色笑脸并出声。第 8 秒，病房 07 收治，门诊保留去向。第 11 秒，切到次晨交接页，保留床位信息。</li>
+<li>在底部时间码输入 <code>5.3</code> 并回车。单击门诊 02，在右边改名称或分值。选「此刻事件」会在 5.3 秒写入变化，选「初始状态」会改作品底稿。</li>
+<li>要直接改第 5 秒的原事件，单击时间轴「揭示门诊 02」，在右侧「依次执行」找到「揭示或更新格子」，点铅笔。保存后按 <kbd>Ctrl</kbd> + <kbd>S</kbd>，再点右上「导出」。</li></ol>
+<figure><a href="使用图解/cell.png"><img src="使用图解/cell.png" alt="选中门诊02时的素材、画布、属性与时间轴"></a><figcaption>左边选素材，中间看作品，右边编辑选中对象。下面的青绿色条是事件，波形是声音。点图可放大。</figcaption></figure>
+<div class="call">直接看成片可打开<a href="../成品/01_收治演示.mp4">收治演示 MP4</a>。做同款时用「文件 → 打开工程或模板」选择「分段工程保存」里的 <code>01_收治演示.zhp</code>。</div>
+</section>
+<section id="template"><h2><span>02</span>选择或改造模板</h2>
+<p>点击「模板」。勾选「新建时仅保留初始布局」会保留对象、初始文案和样式，清空示例事件与片段。取消勾选可打开完整的示例时间轴。也可选「空白工程」。</p>
+<table><thead><tr><th>模板</th><th>适合练习</th></tr></thead><tbody>
+<tr><td>医院 · 精神科</td><td>默认 720 × 960。上下各 3 列 × 2 行，独立编号 01–06。打开时保留一条可播放的短版故事。</td></tr>
+<tr><td>血液内科</td><td>门诊 6 格、病房 8 格，练习转床、临时插图、交班和统计卡。</td></tr>
+<tr><td>码头</td><td>两个 2 × 2 分区。练习文字淡入、卡片错位、旋转与恢复。</td></tr>
+<tr><td>多区急诊</td><td>多个分区、按状态计数、限时通知和页面重排。</td></tr></tbody></table>
+<p>点击顶部作品名或画布空白处，修改工程名、时长、画布尺寸和帧率。左侧「图层」能找到隐藏对象。双击标题后在右侧编辑文字。要做非医院题材，可先用血液内科的初始布局，将上下两区改成「泊位」「船只」，分别设为 2 列 × 2 行，取消床位状态栏，改编号后缀和提示。</p>
+<details><summary>看改编后的港口值班工程</summary><figure><a href="使用图解/dock.png"><img loading="lazy" src="使用图解/dock.png" alt="带自定义底图的码头值班示例"></a></figure>
+<p>工程 <code>07_港口值班_改编.zhp</code> 保留原分区 ID，改变的是作品名称、布局、图标、背景、声音和事件。示例里导入的源文件也放在「分段工程保存 / 导入练习」中。</p></details>
+</section>
+<section id="object"><h2><span>03</span>格子与窗口</h2>
+<p><b>点格子改内容，点标题栏改整个分区。</b>可用格子属性上方的父分区按钮返回分区。按住 Alt 点击分区也能选中容器。位置锁定时仍可改文字、图标和配色。</p>
+<ol><li>选中「门诊」，点画布上方的锁。只解锁该分区，拖标题栏移动，拖边或角改变宽高。磁铁按钮可切换吸附，拖动时按 Alt 临时关闭。</li>
+<li>在「位置与轮廓」选择圆角矩形、椭圆或自定多边形。拖黄色圆点改变圆角或顶点。多边形也可增加顶点。点「对齐」可改层级或靠边对齐。</li>
+<li>在「外观」修改填充色、标题栏、文字、边框、焦点和透明度。色块可选色，右边能输入六位十六进制颜色，如 <code>#E0F6FA</code>。按住 Ctrl 或 Shift 多选同类对象可统一设置。</li>
+<li>单击空白处可切换全局配色或保存配色预设。局部指定的颜色继续生效。要清除局部覆盖，选中分区，点「恢复跟随全局」。</li></ol>
+<figure><a href="使用图解/shape.png"><img loading="lazy" src="使用图解/shape.png" alt="门诊变为梯形，病房位置不变"></a><figcaption>「个人布局」演示有意让两个窗口重叠。病房位置不变。若希望完全分开，可拖走门诊或恢复预设。</figcaption></figure>
+<p>要临时打散单格，先解锁父分区，拖动格子或填写横移、纵移、旋转与层级。「恢复网格位置」只重置选中格子。缩减格数时，若有事件引用将移除的格子，可迁移到保留格或取消。</p>
+<p>文字支持换行。选中一段后点「局部加粗」或「局部变色」。标记 <code>**重点**</code> 和 <code>[#B73732]红字[/]</code> 保存在文案内。检查区会提示文字过长和轮廓裁切风险。</p>
+<div class="call">拖动面板右上角点阵，或拖时间轴左上点阵，可浮动面板。拖分隔条调整宽高，浮动后可拖右下角。点点阵恢复停靠。右上齿轮可改面板颜色和恢复工作区。工作区保存在本机，作品中的布局随工程保存。</div>
+</section>
+<section id="media"><h2><span>04</span>图标和原声</h2>
+<p>默认库有 36 组表情与原声，另有 2 张案例插图。输入编号、关键词或候选曲名搜索。点小喇叭试听，选中素材后点「…」看来源、配对和处理版本。</p>
+<ul><li>选格后双击图标，或把图标拖到格子上。「联动原声」开启时会在播放头加入配套声音。右键图标可选仅用图标、仅加入声音或两者一起用。</li>
+<li>图标、分值、原声各自独立。蓝色闭眼笑脸是 05，天蓝睁眼笑脸是 06。示例中的 −6 是剧情分值。第 36 组保留了动态时序，可在单格上选择静态预览。</li>
+<li>点搜索框右侧导入按钮添加个人图片和音频。建议使用 PNG、JPEG、WAV、FLAC 或 MP3。个人库随工程保存，默认库保持不变。用「来源与配对」可把个人图标和音效组成项目配对。</li>
+<li>选图片点「设为背景」。编辑基底请在片头操作，也可在非零时间写入背景变化。点画布空白处可选适配方式和横纵裁切位置。</li></ul>
+<div class="call warm">默认图标为用户片源的本地修复版。默认声音按原片听辨截取。候选曲名、同版高清源和再分发许可仍有待核项。请在<a href="../说明与验收/素材台账.html">逐组对照台账</a>中听 A、B 和第 09 组的额外候选 C。</div>
+</section>
+<section id="time"><h2><span>05</span>时间轴与事件</h2>
+<p><b>作品时间</b>决定动作发生的时刻。<b>剧情时间</b>是画面上的 09:47、数日后等文字。<b>源入点、源出点</b>决定从音乐中取哪一段。三者互相独立。</p>
+<p>「自动」在片头编辑初始值，移动到非零时间后写入事件。需要始终改底稿时用「初始状态」。要在 0 秒开始淡入等效果，改选「此刻事件」。已经存在的后续事件仍会覆盖它们控制的属性。</p>
+<ol><li>点击标尺或输入时间码，按 <kbd>E</kbd> 添加事件。选「揭示或更新格子」可同时高亮和带出配音。右侧事件面板可继续加文案、计数、通知、动画和声音动作。</li>
+<li>点铅笔修改动作，用上下箭头重排。事件可输入时间、顺序和保留时长。保留 0 表示持续有效，直到下一次改动。同一毫秒多次改同一属性时，按顺序值从小到大执行，顺序相同时按原列表次序执行。</li>
+<li>用「保存为自定义事件」保存动作组。以后从「事件预设」套用，重选来源格、目标格、图标、声音和文案。套用后可「拆开」或整组撤销。</li>
+<li>拖动事件或音频片段修改落点。Ctrl 或 Shift 可多选同一类项目，右键选批量平移、复制、禁用或删除。蓝色时钟索引能快速找到关联事件。</li>
+<li>拖声音左右边缘可裁切，或在属性中精确填写源入出点。调音量、速度、半音、淡入淡出。与上段在同一轨道时可设置交叉淡化。S 为独听，喇叭切换静音。更短的替换音源会提示缺口。</li></ol>
+<details><summary>看转床动作与音乐片段的编辑位置</summary><figure><a href="使用图解/move.png"><img loading="lazy" src="使用图解/move.png" alt="编辑转床动作"></a></figure><figure><a href="使用图解/sound.png"><img loading="lazy" src="使用图解/sound.png" alt="片段的源时间、速度和音量"></a></figure></details>
+<p>在顶部时间标尺上拖出区间，按空格循环。也可用 I 和 O 标记入点和出点。点循环图标解除。Ctrl + 滚轮缩放指针附近的时间轴。在画布上用同样手势缩放预览。</p>
+</section>
+<section id="pages"><h2><span>06</span>换页、统计与通知</h2>
+<p>「页面管理」可新增、复制、重排或切换起始页。页面下拉框用于单页排版。要让观众看到新页，在「页面管理」选择目标页和作品时间，点「插入换页事件」。可继承同名分区中相同编号的内容，或指定进入时清空此前变化、切断音乐。单独的声音片段也有「换页时停止」。</p>
+<p>点画布上方的加号插入计数器、图例、通知条等。计数器可手填或选择分区自动汇总。筛选留空时只数已揭示且没有转出的格子。标签与状态分开保存，按状态统计时要填写相同的状态名。</p>
+<p>先隐藏通知条，再添加「限时通知」事件并填写保留毫秒数，到点后恢复原状态。图例可排序、增删、改行数或隐藏。</p>
+</section>
+<section id="save"><h2><span>07</span>保存和找回</h2>
+<table><tbody>
+<tr><td>保存工程</td><td><code>.zhp</code> 保存可编辑对象、事件、资源 ID 和个人导入。默认库由编辑器提供。新工程默认存入「分段工程保存」。</td></tr>
+<tr><td>打包工程与素材</td><td>把引用过的默认素材和个人素材装进同一个工程。推荐换电脑时使用，另一台电脑仍需编辑器才能继续修改。</td></tr>
+<tr><td>模板和个人布局</td><td><code>.zht</code> 打开时创建副本。「另存为模板」自选位置。「保存个人布局」会把模板加入本机菜单。保存前可选择清空示例时间轴，不改变当前作品。</td></tr>
+<tr><td>自动恢复</td><td>更改停止约 1.1 秒后写入本机恢复文件。异常退出后重开会询问恢复。另有「文件 → 恢复上次编辑」。主动放弃修改会清除对应恢复记录。</td></tr>
+<tr><td>重新定位</td><td>在右侧「检查」中选缺失素材。个人素材选对应文件，默认素材选另一份完整的 <code>程序文件/resources/app/assets</code>。重连后建议立即打包工程。</td></tr>
+</tbody></table>
+<p>原片目录与编辑器并列，名字为「素材」。启动会核对五个文件的名称、摘要、时长和音视频流。在「文件 → 核对原片」查看结果或重新定位。原片离线时也能用默认库编辑。</p>
+</section>
+<section id="export"><h2><span>08</span>导出与播放</h2>
+<p>点击「检查整个工程」，点提示可定位。先修复红色错误，再检查警告。点击「导出」或按 <kbd>Ctrl</kbd> + <kbd>E</kbd>。下次导出会记住上次选择的位置。</p>
+<ul><li><b>MP4 视频</b>使用 H.264 与 AAC。3:4 画布可选 720 × 960 或 1080 × 1440。帧率支持 24、25、27、30、50、60。视频从作品时间采样，声音在 48 kHz 下混音。片尾按整帧补齐。</li>
+<li><b>独立播放 EXE</b>包含运行时、内附字体、有效事件、必要图片和混音。分享播放时只需复制导出的单个文件。首次启动会校验并展开运行时到 Windows 用户缓存，需要约 500 MB 可用空间。示例为未签名的本地构建，系统可能显示来源提示。</li></ul>
+<p>播放器双击即播。空格或单击画面暂停与继续，R 重播，F 全屏，M 静音，H 隐藏控制条。左右键跳 3 秒，Esc 退出全屏或关闭播放器。</p>
+<div class="videos"><figure><video controls preload="none" poster="使用图解/short-5000.png" src="../成品/01_收治演示.mp4"></video><figcaption>5 秒揭示，8 秒转入，11 秒换页。</figcaption></figure>
+<figure><video controls preload="none" poster="使用图解/shape-5000.png" src="../成品/02_梯形门诊.mp4"></video><figcaption>相同故事改为自由布局，只有门诊位置发生变化。</figcaption></figure></div>
+</section>
+<section id="agent"><h2><span>09</span>智能体接入</h2>
+<p>左侧「助手」的齿轮可分别配置 Claude、Gemini、DeepSeek 和 GPT。填写自己的 API Key，勾选启用，保存并测试连接，再选择账户可用的模型。只有启用相应服务后才会请求供应商。模型服务可能计费。</p>
+<p>选好当前页、所选对象或循环区间，说明要改什么。收到提案后，先查看时间、目标、素材和冲突，再应用或取消。对话会携带当前服务最近 6 条消息和所选范围内的工程结构。外部工具须先点「连接 MCP」，切换工程后自动断开。命令示例、配置和限制见<a href="../说明与验收/智能体接入.md">智能体接入说明</a>。</p>
+<div class="call">本次测试实际运行了编辑器和本机 MCP，云端响应使用模拟数据。请用自己启用的服务测试真实连通性。手工制作和导出不需要密钥。</div>
+</section>
+<section id="keys"><h2><span>10</span>快捷键与排错</h2>
+<table><tbody><tr><td>空格、←、→</td><td>播放或暂停、上一帧、下一帧。Home 回到片头。</td></tr>
+<tr><td>Ctrl + N / O</td><td>选择模板或打开作品。也可以将工程文件拖到编辑器启动程序的图标上。</td></tr>
+<tr><td>Ctrl + S / Shift + Ctrl + S</td><td>保存、另存为。</td></tr>
+<tr><td>Ctrl + Z / Y</td><td>撤销、重做。Ctrl + D 复制，Delete 删除。</td></tr><tr><td>Tab / Esc</td><td>放大预览、返回编辑。快捷键在文字输入框外使用。</td></tr></tbody></table>
+<p>时长范围 0.1 秒至 1 小时。过长的连续素材、动态画面或高分辨率会消耗更多内存与临时空间。单个导入文件上限 300 MB，图片不超过 3600 万像素。较长作品建议分段保存并导出。</p>
+<p>预览没声音时检查静音、独听、源入出点和音轨落点。若中文显示异常，优先选择内附 Noto Sans SC。自选系统字体在另一台电脑上可能被替代。恢复工作区不会改变作品。</p>
+<p>本机数据位于 <code>%LOCALAPPDATA%\ZhaPi</code>。Studio 下是编辑器偏好、个人布局、加密配置和恢复文件。Runtime 为播放缓存。作品工程和视频保存在自己选择的目录。案例为创作与布局演示，涉及诊疗的文字仅为虚构情节。</p>
+</section></article></main>
+<script>
+const links=[...document.querySelectorAll('nav a')]
+function mark(){let active=links[0];for(const l of links)if(document.querySelector(l.hash).getBoundingClientRect().top<150)active=l;for(const l of links)l.classList.toggle('here',l===active)}
+window.addEventListener('scroll',mark,{passive:true});mark()
+</script></body></html>

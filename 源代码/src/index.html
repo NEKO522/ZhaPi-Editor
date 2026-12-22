@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' zp:; img-src 'self' zp: data: blob:; media-src zp: blob:; connect-src zp:">
+<title>扎啤医院模板</title><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="editor-extra.css">
+</head><body>
+<header id="bar">
+ <span class="brand"><svg viewBox="0 0 36 36"><path fill="#69dfc4" d="M11 2h14v9h9v14h-9v9H11v-9H2V11h9z"/><path d="M12 19q6 8 12 0" stroke="#152727" stroke-width="2.6" fill="none" stroke-linecap="round"/><path stroke="#152727" stroke-width="2.8" stroke-linecap="round" d="M14 14v1m8-1v1"/></svg>扎啤医院模板</span>
+ <div id="fileBar" class="row"></div>
+ <button id="docName" data-cmd="project" title="编辑工程名"></button>
+ <div class="row end" id="actions"></div>
+</header>
+<main id="desk">
+ <aside id="left" class="pane">
+  <div class="pane-top"><nav id="leftTabs"></nav><span class="dock" data-dock="left"></span></div>
+  <div id="leftBody" class="pane-body"></div>
+ </aside>
+ <div class="split" id="leftsplit" data-split="left"></div>
+ <section id="monitor">
+  <div id="viewerTools" class="row"></div>
+  <div id="viewport">
+   <div id="paper"><canvas id="picture" width="720" height="960"></canvas><canvas id="guides"></canvas></div>
+  </div>
+  <div id="viewerBottom" class="row"></div>
+ </section>
+ <div class="split" id="rightsplit" data-split="right"></div>
+ <aside id="right" class="pane">
+  <div class="pane-top"><nav id="rightTabs"></nav><span class="dock" data-dock="right"></span></div>
+  <div id="inspector" class="pane-body scroll"></div>
+ </aside>
+ <div id="bottomsplit" class="split" data-split="bottom"></div>
+ <section id="bottom" class="pane">
+  <div id="transport" class="row"></div>
+  <div id="timeline" class="scroll"></div>
+ </section>
+</main>
+<aside id="popup" class="scroll" hidden></aside>
+<div id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dialog"><form id="dialogForm" method="dialog"></form></dialog>
+<audio id="audition"></audio>
+<script src="core.js"></script><script src="model.js"></script><script src="templates.js"></script><script src="stories.js"></script><script src="render.js"></script>
+<script src="commands.js"></script><script src="transport.js"></script><script src="export-frames.js"></script>
+<script src="ui.js"></script><script src="editor.js"></script><script src="panels.js"></script><script src="canvas.js"></script><script src="timeline.js"></script>
+<script src="film.js"></script><script src="dialogs.js"></script><script src="assistant.js"></script><script src="files.js"></script><script src="inputs.js"></script><script src="actions.js"></script><script src="init.js"></script>
+</body></html>

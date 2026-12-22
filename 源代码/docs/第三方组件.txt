@@ -1,0 +1,26 @@
+扎啤医院模板 1.0.0　·　Windows x64　·　随附组件与权利说明
+
+编辑器与播放运行时
+Electron 45.8.2，原始 Windows x64 分发包随程序提供，依据 MIT 及各组件许可使用。
+版本与来源　https://github.com/electron/electron/releases/tag/v45.8.2
+完整许可见 程序文件\LICENSE 和 程序文件\LICENSES.chromium.html。独立播放器在本机展开的同版运行时也随附这些文件。
+原始压缩包 SHA-256　995589212d0daceb6e37e828dcc565765c343aba9bf2b7acbc4f912c8b1be3b3
+
+编解码程序
+FFmpeg 与 FFprobe 7.0 full_build-www.gyan.dev。以独立命令行进程运行。完整 GPL 文本见 程序文件\resources\tools\COPYING.GPLv3.txt。
+构建来源　https://www.gyan.dev/ffmpeg/builds/　上游源代码　https://github.com/FFmpeg/FFmpeg/tree/n7.0
+执行同目录的 ffmpeg.exe -buildconf 可检查编译选项。此处提供本机试用版本。公开分发前需核对实际构建的全部依赖许可，依适用条款提供对应完整源码和构建材料。上游链接不能替代这些材料。
+ffmpeg.exe SHA-256　e8de88d0fc5993b76af6337a68f886abc8a052bbbe437b1d2c1b0fde0534582a
+ffprobe.exe SHA-256　d977e435e402e4004adc4dc4ae9537e5f720d6cefc6ec91e24f6e2de3e26aa5b
+
+字体
+Noto Sans SC 可变字重子集，SIL Open Font License 1.1。原始许可见 程序文件\resources\app\assets\OFL.txt。
+https://github.com/notofonts/noto-cjk/blob/main/Sans/Variable/TTF/Subset/NotoSansSC-VF.ttf
+
+系统与开发工具
+启动器、播放引导和本机桥接程序依赖 Windows 自带的 .NET Framework 4.x。本次使用 Framework64\v4.0.30319\csc.exe 编译。
+开发时使用 Node.js 26.13.0。离线素材分析使用 Python 3.12.14、NumPy 2.3.5、SciPy 1.15.3、OpenCV 4.11.0、Pillow 13.0.0。日常编辑和播放不用安装这些开发工具。
+
+创作素材另计
+五份原件位于同级的「素材」文件夹。提取的图标、声音、插图、修复图与试听对照仅用于本项目本机核验。来源状态、作者与许可逐项见「说明与验收\素材台账.html」。同名、参考投稿、评论和比对结果都不能单独证明取得授权。短片及独立播放器中使用的素材亦需在公开发布前核实。
+

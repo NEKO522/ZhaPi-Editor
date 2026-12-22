@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "zhapi-studio": {
+      "command": "E:\\AI\\小工具、游戏\\扎啤医院模板\\编辑器\\ZhaPiMCP.exe",
+      "args": []
+    }
+  }
+}

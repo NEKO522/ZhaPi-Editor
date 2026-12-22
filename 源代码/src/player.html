@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self'; img-src zp: data:; media-src zp:; font-src 'self'">
+<title>扎啤医院模板 · 播放</title>
+<style>
+@font-face{font-family:NotoSC;src:url('NotoSansSC.ttf');font-weight:100 900}
+*{box-sizing:border-box}
+body{margin:0;background:#0a0d12;color:white;font:14px 'Microsoft YaHei',sans-serif;overflow:hidden;user-select:none}
+main{display:grid;place-items:center;width:100vw;height:100vh}
+canvas{display:block;max-width:100%;max-height:100%;height:auto}
+nav{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);display:flex;align-items:center;background:#141b22ee;padding:8px 12px;width:min(94vw,660px);border-radius:12px;gap:6px;box-shadow:0 3px 24px #0003;transition:opacity .16s}
+button{color:inherit;border:0;background:none;cursor:pointer;white-space:nowrap;font:inherit;padding:7px;border-radius:6px}
+button:hover{background:#34414f}
+input{accent-color:#67dcce;flex:1;min-width:26px}
+time{font:13px Consolas;white-space:nowrap}
+.off nav{opacity:0;pointer-events:none}.off{cursor:none}
+#msg{position:fixed;top:44%;width:100%;padding:12px;text-align:center}
+@media(max-width:540px){nav{font-size:12px;gap:1px;padding:6px}time{font-size:11px}}
+</style>
+</head><body><main><canvas></canvas></main><div id="msg">正在准备作品…</div>
+<nav><button id="toggle" title="空格">播放</button><button id="restart" title="R">重播</button><time></time><input type="range" min="0" step="1" value="0" aria-label="播放进度"><button id="mute" title="M">静音</button><button id="full" title="F">全屏</button><button id="close">退出</button></nav>
+<script src="core.js"></script><script src="render.js"></script><script src="transport.js"></script><script src="player.js"></script>
+</body></html>

@@ -1,0 +1,37 @@
+'use strict'
+const {app,protocol,BrowserWindow,ipcMain,dialog}=require('electron')
+const path=require('node:path'),fs=require('node:fs')
+const {readPlayer,assetResponse,lockWindow,digest}=require('./archive.cjs')
+const arg=process.argv.find(x=>x.startsWith('--zp-story=')),verify=process.argv.includes('--zp-verify')
+app.disableHardwareAcceleration()
+app.commandLine.appendSwitch('autoplay-policy','no-user-gesture-required')
+app.commandLine.appendSwitch('disable-background-networking')
+app.commandLine.appendSwitch('disable-component-update')
+app.commandLine.appendSwitch('disable-background-timer-throttling')
+protocol.registerSchemesAsPrivileged([{scheme:'zp',privileges:{secure:true,standard:true,corsEnabled:true,supportFetchAPI:true,stream:true}}])
+const home=path.join(process.env.LOCALAPPDATA||app.getPath('appData'),'ZhaPi')
+app.setPath('userData',path.join(home,'PlayerProfile'))
+app.on('window-all-closed',()=>app.quit())
+app.whenReady().then(async()=>{
+ if(!arg)throw Error('请通过作品 EXE 打开')
+ const f=arg.slice('--zp-story='.length)
+ const {data,files}=readPlayer(f)
+ const {width,height}=data.project.canvas
+ protocol.handle('zp',req=>assetResponse(req,k=>files.get(k)))
+ const h=Math.min(960,require('electron').screen.getPrimaryDisplay().workArea.height-100)
+ const win=new BrowserWindow({title:'扎啤医院模板 · 播放',autoHideMenuBar:true,backgroundColor:'#0a0d12',useContentSize:true,width:Math.max(500,Math.round(h*width/height)),height:h,show:!verify,webPreferences:{devTools:false,nodeIntegration:false,sandbox:true,contextIsolation:true,backgroundThrottling:false,preload:path.join(__dirname,'player-preload.cjs')}})
+ win.removeMenu();lockWindow(win)
+ ipcMain.handle('load',()=>({...data,verify}))
+ ipcMain.on('full',()=>win.setFullScreen(!win.isFullScreen()))
+ ipcMain.on('close',()=>win.close())
+ if(verify){
+  ipcMain.once('checked',(_,d)=>{
+    const dir=path.join(home,'Checks')
+    fs.mkdirSync(dir,{recursive:true})
+    fs.writeFileSync(path.join(dir,digest(Buffer.from(f)).slice(0,16)+'.json'),JSON.stringify(d,null,2))
+    app.exit(d.ok?0:4)
+  })
+  setTimeout(()=>app.exit(5),60000).unref()
+ }
+ await win.loadFile(path.join(__dirname,'player.html'))
+}).catch(e=>{if(!verify)dialog.showErrorBox('无法播放',e.message);app.exit(3)})
